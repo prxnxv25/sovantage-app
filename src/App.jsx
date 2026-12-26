@@ -94,9 +94,17 @@ function Impact() { return <section className="impact section" data-stage id="im
   </div>
   </section>; }
 
-function Why() { return <section className="outcomes section" data-stage id="why"><SectionHead n={5} label="Why SOVantage" />
-  <h2 className="display" data-reveal>The advantage is in how<br /><em>the pieces come together.</em></h2><p className="section-intro" data-reveal>A partner that sees the full communications opportunity — and brings the right capabilities to realise it.</p>
-  <ul className="outcome-list">{DIFFERENTIATORS.map((o, i) => <li key={o.name} data-reveal style={{ "--d": `${i * 0.08}s` }}><span>{pad(i)}</span><div><h3>{o.name}</h3><p>{o.line}</p></div></li>)}</ul>
+function Why() { return <section className="outcomes section" data-stage id="why">
+  <div className="why-content">
+    <div className="why-copy">
+      <SectionHead n={5} label="Why SOVantage" />
+      <h2 className="display" data-reveal>The advantage is in how<br /><em>the pieces come together.</em></h2>
+      <p className="section-intro why-summary" data-reveal>A partner that sees the full communications opportunity — and brings the right capabilities to realise it.</p>
+    </div>
+    <div className="why-map" role="list" aria-label="Why choose SOVantage">
+      {DIFFERENTIATORS.map((o, i) => <article key={o.name} className="outcome-node" role="listitem" data-reveal style={{ "--d": `${i * 0.08}s` }}><span>{pad(i)}</span><div><h3>{o.name}</h3><p>{o.line}</p></div></article>)}
+    </div>
+  </div>
   </section>; }
 
 function Contact() { const ref = useRef(null); useDarkSection(ref); return <section className="contact section" data-stage id="contact" ref={ref}>

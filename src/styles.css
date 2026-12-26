@@ -191,13 +191,22 @@ main { position: relative; z-index: 1; overflow: clip; }
 .use-card:nth-child(1) .use-case-index { color: #ffb247; }
 .use-card:nth-child(1)::after { border-color: #ffb24780; box-shadow: 0 0 0 9px #ffb2471c, 0 0 0 18px #ffb2470d; }
 
-.outcomes { background: transparent; margin: 0; padding-inline: clamp(1.5rem, 5vw, 5rem); }
-.outcomes .section-intro { margin-bottom: .4rem; }
-.outcome-list { margin-top: 2rem; max-width: 68rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; border-top: 1px solid #0b25402b; }
-.outcome-list li { display: grid; grid-template-columns: 2.3rem 1fr; gap: .5rem; padding: 1.1rem .25rem; border-bottom: 1px solid #0b254022; }
-.outcome-list li > span { color: var(--accent); font-size: .68rem; font-weight: 750; padding-top: .28rem; }
-.outcome-list h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
-.outcome-list p { margin-top: .25rem; color: #64788d; }
+.outcomes { position: relative; isolation: isolate; overflow: hidden; margin: 0 1.15rem; padding-inline: clamp(1.5rem, 5vw, 5rem); border: 1px solid #ffffff18; border-radius: 2.5rem; color: #f5f7fb; background: radial-gradient(ellipse at 12% 8%, #ec941729, transparent 30%), radial-gradient(ellipse at 92% 100%, #1f66e52b, transparent 38%), linear-gradient(105deg, #081d31f5, #0b2540eb 60%, #153756d9); }
+.outcomes .section-head { border-color: #ffffff24; background: #ffffff0c; }
+.outcomes .section-head .idx { color: #ffb247; }
+.outcomes .section-head .rule { background: #ffffff60; }
+.outcomes .section-head .eyebrow { color: #c0ccda; }
+.outcomes .display em { color: #ffb247; }
+.why-content { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); max-width: 82rem; margin: 0 auto; }
+.why-copy { max-width: 54rem; }
+.why-copy .section-head { margin-bottom: 1.5rem; }
+.why-copy .display { max-width: 16ch; }
+.why-summary { max-width: 34rem; margin-top: 1.4rem; padding-left: 1.2rem; border-left: 2px solid var(--accent); color: #c0ccda; }
+.why-map { display: grid; grid-template-columns: 1fr; gap: 0; max-width: 42rem; margin: 0; }
+.outcome-node { display: grid; grid-template-columns: 3rem minmax(0, 1fr); min-height: 0; align-items: start; gap: .8rem; padding: 1rem 0 .8rem; border-top: 1px solid #ffffff35; }
+.outcome-node > span { padding-top: .05rem; color: #ffb247; font-size: 1rem; font-weight: 750; letter-spacing: .08em; }
+.outcome-node h3 { color: #f5f7fb; font-size: 1.08rem; font-weight: 700; letter-spacing: -.025em; }
+.outcome-node p { max-width: 30rem; margin-top: .28rem; color: #b9c7d6; font-size: .82rem; line-height: 1.5; }
 
 .contact { min-height: 90svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-bottom: 2rem; }
 .contact .section-head { border-color: #ffffff20; background: #ffffff0a; }
@@ -238,6 +247,10 @@ main { position: relative; z-index: 1; overflow: clip; }
   .impact-center strong br { display: none; }
   .impact-stages { gap: .65rem; }
   .impact-stages li, .impact-stages li:nth-child(odd), .impact-stages li:nth-child(even), .impact-stages li:nth-child(n + 3) { min-height: 10rem; margin: 0; padding: 1rem; background: #e4ecf4a6; }
+  .why-copy .display { max-width: 19ch; }
+  .why-summary { max-width: 40rem; }
+  .why-content { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 2rem; }
+  .why-map { max-width: none; }
   .use-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .use-card:nth-child(1), .use-card:nth-child(6) { grid-column: span 2; }
   .role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -259,6 +272,8 @@ main { position: relative; z-index: 1; overflow: clip; }
   .section-head .idx { font-size: .9rem; }
   .section-head .eyebrow { font-size: .62rem; }
   .display { font-size: clamp(2.35rem, 10vw, 3.8rem); }
+  .why-content { grid-template-columns: 1fr; gap: 2rem; }
+  .why-summary { max-width: 32rem; }
   .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
   .journey li { padding: .8rem; }
   .journey h3 { font-size: 1rem; }
