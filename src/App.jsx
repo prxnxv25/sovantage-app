@@ -51,19 +51,20 @@ function Premise() {
 function Journey() { return <ol className="journey">{JOURNEY.map((x, i) => <li key={x.name} data-reveal style={{ "--d": `${i * 0.08}s` }}><span className="step-n">{pad(i)}</span><h3>{x.name}</h3><p>{x.line}</p></li>)}</ol>; }
 
 function Pillars() {
-  const refs = useRef([]), active = useActiveIndex(refs);
-  useEffect(() => { sceneState.active = Math.max(0, Math.min(2, active)); }, [active]);
+  const refs = useRef([]), active = useActiveIndex(refs), [hovered, setHovered] = useState(-1);
+  const selected = hovered >= 0 ? hovered : active;
+  useEffect(() => { sceneState.active = selected < 0 ? -1 : selected % 3; }, [selected]);
   useEffect(() => () => { sceneState.active = -1; }, []);
   return <section className="pillars section" data-stage id="services"><SectionHead n={1} label="An integrated communications model" />
     <h2 className="display" data-reveal>A story travels furthest<br /><em>when every channel carries it.</em></h2>
-    <p className="section-intro" data-reveal>One strategic idea, expressed in the right format, through the right voice, on the right channel.</p>
-    <ol className="pillar-list">{PILLARS.map((p, i) => <li key={p.name} ref={(el) => refs.current[i] = el} className="pillar" data-active={active === i || undefined} data-reveal><span className="pillar-n">{pad(i)}</span><div><h3>{p.name}</h3><p>{p.line}</p><ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul></div></li>)}</ol>
+    <p className="section-intro" data-reveal>We design communications as an ecosystem: the same strategic idea, expressed in the right format, through the right voice, on the right channel.</p>
+    <ol className="pillar-list">{PILLARS.map((p, i) => <li key={p.name} ref={(el) => refs.current[i] = el} className="pillar" data-active={selected === i || undefined} data-reveal onPointerEnter={() => setHovered(i)} onPointerLeave={() => setHovered(-1)}><span className="pillar-n">{pad(i)}</span><div><h3>{p.name}</h3><p>{p.line}</p><ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul></div></li>)}</ol>
     <p className="pillar-close" data-reveal>One narrative. Multiple expressions. <em>Consistent brand meaning.</em></p>
-    <div className="capability-groups"><CapabilityGroup title="01 / Strategy, reputation & earned voice" items={ORGANIC_CAPABILITIES} /><CapabilityGroup title="02 / Content, digital & influence" items={CONTENT_CAPABILITIES} /></div>
+    <div className="capability-groups"><CapabilityGroup number={0} title="Strategy, reputation & earned voice" items={ORGANIC_CAPABILITIES} /><CapabilityGroup number={1} title="Content, digital & influence" items={CONTENT_CAPABILITIES} /></div>
   </section>;
 }
 
-function CapabilityGroup({ title, items }) { return <div className="capability-group" data-reveal><h3 className="eyebrow">{title}</h3><ul className="capability-list">{items.map((x) => <li key={x.name}><strong>{x.name}</strong><span>{x.line}</span></li>)}</ul></div>; }
+function CapabilityGroup({ number, title, items }) { return <div className="capability-group" data-reveal><div className="capability-heading"><span className="capability-group-number" aria-hidden>{pad(number)}</span><div><span className="capability-kicker">Capability group</span><h3>{title}</h3></div></div><ul className="capability-list">{items.map((x) => <li key={x.name}><strong>{x.name}</strong><span className="capability-description">{x.line}</span></li>)}</ul></div>; }
 
 function Marquee() { const row = ["One story", "Wider reach", "Brand advantage"]; return <div className="marquee" aria-hidden><div className="marquee-track">{Array.from({ length: 4 }).flatMap((_, k) => row.map((w, i) => <span key={`${k}-${i}`}>{i === 1 ? <em>{w}</em> : w}<i>✦</i></span>))}</div></div>; }
 
@@ -80,11 +81,17 @@ function Engage() { return <section className="engage section" data-stage id="en
   </section>; }
 
 function Impact() { return <section className="impact section" data-stage id="impact"><SectionHead n={4} label="Impact over activity" />
-  <h2 className="display" data-reveal>Measure what communications<br /><em>makes possible.</em></h2><p className="section-intro" data-reveal>Credibility earned and reach extended are measured as one journey — from attention through to action.</p>
-  <ul className="rhythm">{MEASURES.map((x, i) => <li key={x.name} data-reveal style={{ "--d": `${i * 0.06}s` }}><span className="step-n">{pad(i)}</span><strong>{x.name}</strong><span>{x.line}</span></li>)}</ul>
-  <p className="measurement-note" data-reveal>The measurement framework is tailored to the mandate — with clear baselines, meaningful indicators and regular learning.</p>
-  <h3 className="eyebrow rhythm-heading" data-reveal>Where SOVantage creates value</h3><p className="rhythm-intro" data-reveal>Different challenges. One connected mindset.</p>
-  <div className="use-cases">{USE_CASES.map((x, i) => <details key={x.name} className="use-card" data-reveal style={{ "--d": `${i * 0.05}s` }}><summary><span>{pad(i)}</span><strong>{x.name}</strong><i aria-hidden>+</i></summary><p>{x.line}</p></details>)}</div>
+  <h2 className="display" data-reveal>We measure what communications<br /><em>makes possible.</em></h2>
+  <p className="section-intro impact-intro" data-reveal>Credibility earned and reach extended are measured as one journey — from attention through to action.</p>
+  <div className="impact-orbit" data-reveal>
+    <div className="impact-center"><span>THE GOAL</span><strong>Brand<br />advantage</strong><i>earned together</i></div>
+    <ol className="impact-stages">{MEASURES.map((x, i) => <li key={x.name}><span className="step-n">{pad(i)}</span><strong>{x.name}</strong><span>{x.line}</span></li>)}</ol>
+    <p className="impact-note">A tailored framework, with clear baselines, meaningful indicators and regular learning.</p>
+  </div>
+  <div className="impact-challenges">
+    <div className="impact-challenges-head"><div><h3 className="eyebrow">Where SOVantage creates value</h3><p className="impact-challenges-title">Different challenges.<br /><em>One connected mindset.</em></p></div><span aria-hidden><strong>06</strong> use cases</span></div>
+    <div className="use-cases">{USE_CASES.map((x, i) => <article key={x.name} className="use-card"><span className="use-case-index">{pad(i)}</span><h4>{x.name}</h4><p>{x.line}</p></article>)}</div>
+  </div>
   </section>; }
 
 function Why() { return <section className="outcomes section" data-stage id="why"><SectionHead n={5} label="Why SOVantage" />

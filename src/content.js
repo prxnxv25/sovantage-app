@@ -14,7 +14,7 @@ export const NAV = [
 ];
 
 export const PREMISE =
-  "One story, taken to the audiences that matter. Organic media outreach builds credibility where the story lands. Branded content carries it to wider audiences. Together, it travels further — connecting visibility, meaning and measurable movement.";
+  "Organic media outreach builds credibility where the story lands. Branded content carries it to wider audiences. Together, it travels further — connecting visibility, meaning and measurable movement.";
 
 export const PILLARS = [
   {
@@ -90,9 +90,9 @@ export const USE_CASES = [
 ];
 
 export const DIFFERENTIATORS = [
-  { name: "A wider lens", line: "One story travels from earned credibility to wider reach across the stakeholder journey." },
-  { name: "A story-first mindset", line: "Find the human, relevant and distinctive idea at the heart of the brief." },
+  { name: "A wider lens", line: "We take one story from earned credibility to wider reach across the stakeholder journey." },
+  { name: "A story-first mindset", line: "We find the human, relevant and distinctive idea at the heart of the brief." },
   { name: "Integrated by design", line: "Media outreach, branded content, digital and influence are planned together." },
-  { name: "Made for the moment", line: "Strategic thinking meets the agility to respond to changing conversations." },
-  { name: "Outcome orientation", line: "Connect communications activity to perception, trust, participation and action." },
+  { name: "Made for the moment", line: "We combine strategic thinking with the agility to respond to changing conversations." },
+  { name: "Outcome orientation", line: "We connect activity to perception, trust, participation and action." },
 ];

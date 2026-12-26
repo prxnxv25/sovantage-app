@@ -63,7 +63,8 @@ export function useActiveIndex(refs) {
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-      const idx = refs.current.findIndex((el) => el && seen.get(el));
+      const visible = refs.current.filter((el) => el && seen.get(el));
+      const idx = visible.length === 1 ? refs.current.indexOf(visible[0]) : -1;
       setActive(idx);
     }, { rootMargin: "-45% 0px -45% 0px" });
     refs.current.forEach((el) => el && io.observe(el));
